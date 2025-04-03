@@ -26,7 +26,7 @@ Identifier of the resource `"aresource"`: `namespace:subfolder/mypower_aresource
 > [!TIP]
 > You can always make sure you're using the correct Identifier by using the `/power` command in-game and seeing what it autocompletes to.
 
-# Wildcards or Placeholders (`*`)
+# Placeholder or Wildcard (`*`)
 
 The symbol `*` can be used to replace certain parts of an identifier so that it always matches with its current location.  
 This is especially useful when you want a power that will work regardless of where it's placed, and when working inside multiples.
@@ -34,7 +34,7 @@ This is especially useful when you want a power that will work regardless of whe
 Instead of: `namespace:thing`  
 You can do: `*:thing`
 
-Examples:
+## Examples
 
 Multiple power that edits a resource sub-power inside of it:
 ```json

@@ -31,6 +31,9 @@ Identifier of the resource `"aresource"`: `namespace:subfolder/mypower_aresource
 The symbol `*` can be used to replace certain parts of an identifier so that it always matches with its current location.  
 This is especially useful when you want a power that will work regardless of where it's placed, and when working inside multiples.
 
+Instead of: `namespace:thing`  
+You can do: `*:thing`
+
 Examples:
 
 Multiple power that edits a resource sub-power inside of it:
@@ -72,3 +75,16 @@ Multiple power that edits a resource sub-power inside of it:
 }
 ```
 
+Resource power that changes itself:
+```json
+{
+    "type": "origins:resource",
+    "min": 0,
+    "max": 100,
+    "min_action": {
+        "type": "origins:change_resource",
+        "resource": "*:*",
+        "change": 100
+    }
+}
+```

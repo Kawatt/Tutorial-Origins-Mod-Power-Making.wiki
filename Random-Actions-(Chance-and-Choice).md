@@ -1,7 +1,7 @@
 The [Chance Meta Action Type](https://origins.readthedocs.io/en/latest/types/meta_action_types/chance/) and [Choice Meta Action Type](https://origins.readthedocs.io/en/latest/types/meta_action_types/choice/) can be used to randomize an action. So what's the difference?
 
 > [!NOTE]
-> These are Meta Action Types, this means they can be used inside **any** action and will inherit its context.  
+> These are Meta Action Types, this means they can be used inside *any* action and will _inherit_ its context.  
 > If you place an `origins:chance` inside a `bientity_action`, the actions inside of it will still be a `bientity_action`, not an `entity_action`.
 
 # Chance

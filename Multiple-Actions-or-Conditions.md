@@ -2,7 +2,7 @@ Because `and` and `or` are common words, they can't be searched for in the wiki,
 
 # Multiple Actions (and)
 
-To execute multiple actions at the same time, use the [And Action Type](https://origins.readthedocs.io/en/latest/types/meta_action_types/and/).
+To execute multiple actions at the same time, use the [And Meta Action Type](https://origins.readthedocs.io/en/latest/types/meta_action_types/and/).
 
 > [!NOTE]
 > This is a Meta Action Type, this means it can be used inside **any** action and will inherit its context.  
@@ -26,11 +26,11 @@ To execute multiple actions at the same time, use the [And Action Type](https://
 ```
 
 > [!NOTE]
-> The actions get executed at the same time, but in order. If you set the value of a resource to a value, then set it to a different one, the resource will always have the last value. But between those actions the resource will have the first value. (wip, need to revise)
+> The actions get executed at the same time (in the same tick), but in order (top to bottom).
 
 # Multiple Conditions (and/or)
 
-To detect for multiple conditions, use the [And Condition Type](https://origins.readthedocs.io/en/latest/types/meta_condition_types/and/) or [Or Condition Type](https://origins.readthedocs.io/en/latest/types/meta_condition_types/or/).
+To detect for multiple conditions, use the [And Meta Condition Type](https://origins.readthedocs.io/en/latest/types/meta_condition_types/and/) or [Or Meta Condition Type](https://origins.readthedocs.io/en/latest/types/meta_condition_types/or/).
 
 > [!NOTE]
 > These are a Meta Condition Type, this means they can be used inside **any** condition and will inherit its context.  

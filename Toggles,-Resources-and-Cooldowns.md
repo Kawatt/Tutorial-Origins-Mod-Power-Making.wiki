@@ -32,7 +32,7 @@ Aside from using the key, you can also toggle the power using the [Toggle Entity
 ```
 With `"power_id"` being the identifier of the toggle power.
 
-## Check Value of Toggle
+## Checking its Value
 To make a power only work when the Toggle is `true` (or active), use the [Power Active Condition](https://origins.readthedocs.io/en/latest/types/entity_condition_types/power_active/).
 ```json
 {
@@ -87,7 +87,7 @@ A [Resource](https://origins.readthedocs.io/en/latest/types/power_types/resource
 }
 ```
 
-## Changing value
+## Changing its Value
 
 To change the value of a resource, use the [Change Resource Entity Action](https://origins.readthedocs.io/en/latest/types/entity_action_types/change_resource/)
 ```json
@@ -110,7 +110,7 @@ Use the `"operation"` field to change between changing and setting the resource:
 ```
 With `"power_id"` being the id of the Resource power.
 
-## Checking Value
+## Checking its Value
 
 To read the value of a Resource, use the [Resource Entity Condition](https://origins.readthedocs.io/en/latest/types/entity_condition_types/resource/).
 
@@ -175,5 +175,220 @@ This condition will return `true` if the cooldown is not over:
     "resource": "power_id",
     "comparison": "!=",
     "compare_to": 0
+}
+```
+
+# Resource as Toggle
+
+[Resources](https://origins.readthedocs.io/en/latest/types/power_types/resource/) can be used as a [Toggle](https://origins.readthedocs.io/en/latest/types/power_types/toggle/) without a key.
+
+```json
+{
+    "type": "origins:resource",
+    "min": 0,
+    "max": 1
+}
+```
+A value of 0 means `false` and a value of 1 means `true`.
+
+Change its value with [Change Resource](https://origins.readthedocs.io/en/latest/types/entity_action_types/change_resource/) and check its value with [Resource](https://origins.readthedocs.io/en/latest/types/power_types/resource/), as seen [above](#Resource).
+
+# Cooldown for Powers without Cooldown
+
+If a power doesn't have a cooldown, you can add one using the [Cooldown Power Type](https://origins.readthedocs.io/en/latest/types/power_types/cooldown/).
+
+## Example
+Example of a Creative Flight power with a cooldown:
+```json
+{
+    "type": "apoli:multiple",
+    "flight": {
+        "type": "apoli:creative_flight",
+        "condition": {
+            "type": "apoli:resource",
+            "resource": "*:*_cooldown",
+            "comparison": "!=",
+            "compare_to": 0
+        }
+    },
+    "active": {
+        "type": "apoli:active_self",
+        "cooldown": 1,
+        "entity_action": {
+            "type": "apoli:trigger_cooldown",
+            "power": "*:*_cooldown"
+        },
+        "key": "key.origins.primary_active",
+        "hud_render": {
+            "should_render": false
+        },
+        "condition": {
+            "type": "apoli:resource",
+            "resource": "*:*_cooldown",
+            "comparison": "==",
+            "compare_to": 0
+        }
+    },
+    "cooldown": {
+        "type": "apoli:cooldown",
+        "cooldown": 200,
+        "hud_render": {
+            "should_render": true
+        }
+    }
+}
+```
+
+## Using Inbuilt Cooldowns
+
+This is a simplified version that uses the cooldown inbuilt in the Active Self to the same result:
+```json
+{
+    "type": "apoli:multiple",
+    "flight": {
+        "type": "apoli:creative_flight",
+        "condition": {
+            "type": "apoli:resource",
+            "resource": "*:*_active",
+            "comparison": "!=",
+            "compare_to": 0
+        }
+    },
+    "active": {
+        "type": "apoli:active_self",
+        "cooldown": 200,
+        "entity_action": {
+            "type": "apoli:nothing"
+        },
+        "key": "key.origins.primary_active",
+        "hud_render": {
+            "should_render": true
+        }
+    }
+}
+```
+
+## With Extra cooldown
+
+Since the cooldown of the Active Self is longer than the one of the Cooldown, it wont be possible to start the Creative Flight power as soon as it's activation time is over.
+
+The two cooldowns will be visible at the same time.
+```json
+{
+    "type": "apoli:multiple",
+    "flight": {
+        "type": "apoli:creative_flight",
+        "condition": {
+            "type": "apoli:resource",
+            "resource": "*:*_cooldown",
+            "comparison": "!=",
+            "compare_to": 0
+        }
+    },
+    "active": {
+        "type": "apoli:active_self",
+        "cooldown": 400,
+        "entity_action": {
+            "type": "apoli:trigger_cooldown",
+            "power": "*:*_cooldown"
+        },
+        "key": "key.origins.primary_active",
+        "hud_render": {
+            "should_render": true
+        },
+        "condition": {
+            "type": "apoli:resource",
+            "resource": "*:*_cooldown",
+            "comparison": "==",
+            "compare_to": 0
+        }
+    },
+    "cooldown": {
+        "type": "apoli:cooldown",
+        "cooldown": 200,
+        "hud_render": {
+            "should_render": true
+        }
+    }
+}
+```
+
+## One Cooldown after the Other
+
+This power uses two cooldowns: 
+- `"flighttime"`: The amount of time the Creative Flight power is active.
+- `"cooldown"`: The amount of time to wait until the Creative Flight power can be activated again.
+
+`"cooldown"` activates directly after `"flighttime"`.
+
+```json
+{
+    "type": "apoli:multiple",
+    "flight": {
+        "type": "apoli:creative_flight",
+        "condition": {
+            "type": "apoli:resource",
+            "resource": "*:*_flighttime",
+            "comparison": "!=",
+            "compare_to": 0
+        }
+    },
+    "active": {
+        "type": "apoli:active_self",
+        "cooldown": 1,
+        "entity_action": {
+            "type": "apoli:trigger_cooldown",
+            "power": "*:*_flighttime"
+        },
+        "key": "key.origins.primary_active",
+        "hud_render": {
+            "should_render": false
+        },
+        "condition": {
+            "type": "apoli:and",
+            "conditions": [
+                {
+                    "type": "apoli:resource",
+                    "resource": "*:*_flighttime",
+                    "comparison": "==",
+                    "compare_to": 0
+                },
+                {
+                    "type": "apoli:resource",
+                    "resource": "*:*_cooldown",
+                    "comparison": "==",
+                    "compare_to": 0
+                }
+            ]
+        }
+    },
+    "flighttime": {
+        "type": "apoli:cooldown",
+        "cooldown": 200,
+        "hud_render": {
+            "should_render": true
+        }
+    },
+    "cooldown": {
+        "type": "apoli:cooldown",
+        "cooldown": 200,
+        "hud_render": {
+            "should_render": true
+        }
+    },
+    "startother": {
+        "type": "apoli:action_over_time",
+        "interval": 1,
+        "rising_action": {
+            "type": "apoli:trigger_cooldown",
+            "power": "*:*_cooldown"
+        },
+        "condition": {
+            "type": "apoli:resource",
+            "resource": "*:*_flighttime",
+            "comparison": "==",
+            "compare_to": 0
+        }
+    }
 }
 ```

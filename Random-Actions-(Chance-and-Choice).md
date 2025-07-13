@@ -19,3 +19,73 @@ I do not recommend to use Chance if you have more than two actions to choose fro
 A choice action is formed by objects with an action and a weight.
 
 The chance of the action being executed is determined by dividing the weight of the action to the sum of all weights of all the actions: `weight / sumOfAllWeights = chance`
+
+Examples:
+```json
+"entity_action": {
+    "type": "origins:choice",
+    "actions": [
+        {
+            "element": {    
+                "type": "origins:apply_effect",
+                "effect": {
+                    "effect": "minecraft:regeneration",
+                    "amplifier": 1,
+                    "duration": 100
+                }
+            },
+            "weight": 70
+        },
+        {
+            "element": {
+                "type": "origins:set_on_fire",
+                "duration": 8
+            },
+            "weight": 30
+        }
+    ]
+}
+```
+Because the sum of the weights is 100 (30 + 70), the regenration effect has a 70% chance to trigger, and the set fire a 30%. The result would be the same if 7 and 3 were used instead.
+
+```json
+"entity_action": {
+    "type": "origins:choice",
+    "actions": [
+        {
+            "element": {    
+                "type": "origins:apply_effect",
+                "effect": {
+                    "effect": "minecraft:regeneration",
+                    "amplifier": 1,
+                    "duration": 100
+                }
+            },
+            "weight": 1
+        },
+        {
+            "element": {    
+                "type": "origins:apply_effect",
+                "effect": {
+                    "effect": "minecraft:poison",
+                    "amplifier": 1,
+                    "duration": 100
+                }
+            },
+            "weight": 1
+        }
+        {
+            "element": {    
+                "type": "origins:apply_effect",
+                "effect": {
+                    "effect": "minecraft:strength",
+                    "amplifier": 1,
+                    "duration": 100
+                }
+            },
+            "weight": 1
+        }
+    ]
+}
+```
+All effects have the same chance to trigger

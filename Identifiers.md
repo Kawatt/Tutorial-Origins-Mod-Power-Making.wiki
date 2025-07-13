@@ -33,6 +33,7 @@ This is especially useful when you want a power that will work regardless of whe
 
 Instead of: `namespace:thing`  
 You can do: `*:thing`
+(but only when inside the `namespace` folder)
 
 ## Examples
 

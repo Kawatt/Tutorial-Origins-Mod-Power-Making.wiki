@@ -11,6 +11,18 @@ If `"chance"` is 1, it will always execute the action. If it is 0, it will never
 
 When the action in `"action"` fails to execute, `"fail_action"` will execute instead.
 
+Example:
+```json
+"entity_action": {
+    "type": "origins:chance",
+    "action": {
+        "type": "origins:set_on_fire",
+        "duration": 5
+    },
+    "chance": 0.4
+}```
+There is a 40% or 4/10 chance of this action setting the target on fire.
+
 I do not recommend to use Chance if you have more than two actions to choose from, instead use:
 
 # Choice

@@ -378,7 +378,7 @@ This is a simplified version that uses the cooldown inbuilt in the Active Self t
 }
 ```
 
-## With Extra cooldown
+## With Extra Cooldown
 
 Since the cooldown of the Active Self is longer than the one of the Cooldown, it wont be possible to start the Creative Flight power as soon as it's activation time is over.
 

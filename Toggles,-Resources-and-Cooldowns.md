@@ -200,7 +200,7 @@ To execute an action the moment the cooldown is over, use an Action Over Time:
 ```
 Using the `"rising_action"` instead of `"entity_action"` ensures the action will only execute once.
 
-## Change its Value
+## Changing its Value
 
 The [Change Resource Entity Action]() also works with Cooldowns.
 

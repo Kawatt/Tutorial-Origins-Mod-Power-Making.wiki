@@ -1,6 +1,6 @@
 # Toggle
 
-A Toggle is a power that returns `true` or `false` depending on its state, which can be changed with a **key press**.  
+A [Toggle](https://origins.readthedocs.io/en/latest/types/power_types/toggle/) is a power that returns `true` or `false` depending on its state, which can be changed with a **key press**.  
 
 When a Toggle is `true`, it can also be said that it is On or Activated.  
 When a Toggle is `false`, it can also be said that it is Off or Not Activated.  
@@ -8,8 +8,7 @@ When a Toggle is `false`, it can also be said that it is Off or Not Activated.
 > [!IMPORTANT]
 > It is **not recommended** to use this power type to make a toggle that does _**not**_ use a **key press**. For how to do that continue reading.
 
-The most basic implementation of this power is by using the [Toggle Power Type](https://origins.readthedocs.io/en/latest/types/power_types/toggle/):
-
+Example:
 ```json
 {
     "type": "origins:toggle",
@@ -58,3 +57,8 @@ To make a toggle execute an action when toggled on or off, use the [Action Over 
 }
 ```
 With `"power_id"` being the identifier of the toggle power.
+
+# Resource
+
+
+# Cooldown

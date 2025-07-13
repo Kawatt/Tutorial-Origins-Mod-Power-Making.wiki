@@ -8,7 +8,6 @@ When a Toggle is `false`, it can also be said that it is Off or Not Activated.
 > [!IMPORTANT]
 > It is **not recommended** to use this power type to make a toggle that does _**not**_ use a **key press**. For how to do that continue reading.
 
-Example:
 ```json
 {
     "type": "origins:toggle",

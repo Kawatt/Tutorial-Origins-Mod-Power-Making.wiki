@@ -29,7 +29,7 @@ I do not recommend to use Chance if you have **more than two** actions to choose
 # Choice
 [Choice](https://origins.readthedocs.io/en/latest/types/meta_action_types/choice/) will execute one action from a pool of actions.  
 
-A choice action is formed by objects with an `action` and a `weight`.
+A choice action is formed by objects with an `"action"` and a `"weight"`.
 
 The chance of the action being executed is determined by dividing the weight of the action to the sum of all weights of all the actions: `weight / sumOfAllWeights = chance`
 

@@ -88,4 +88,4 @@ Because the sum of the weights is 100 (30 + 70), the regenration effect has a 70
     ]
 }
 ```
-All effects have the same chance to trigger
+All effects have the same chance to trigger (1/3). If another effect was added with the same weight, the chances between all effects would still remain the same (1/4).

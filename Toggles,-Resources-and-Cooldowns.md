@@ -6,7 +6,7 @@ When a Toggle is `true`, it can also be said that it is On or Activated.
 When a Toggle is `false`, it can also be said that it is Off or Not Activated.  
 
 > [!IMPORTANT]
-> It is **not recommended** to use this power type to make a toggle that does not use a **key press**. For how to do that continue reading.
+> It is **not recommended** to use this power type to make a toggle that does _**not**_ use a **key press**. For how to do that continue reading.
 
 The most basic implementation of this power is by using the [Toggle Power Type](https://origins.readthedocs.io/en/latest/types/power_types/toggle/):
 

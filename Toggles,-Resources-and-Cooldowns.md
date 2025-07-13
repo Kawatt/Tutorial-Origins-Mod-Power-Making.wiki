@@ -32,7 +32,7 @@ Aside from using the key, you can also toggle the power using the [Toggle Entity
 ```
 With `"power_id"` being the identifier of the toggle power.
 
-## Condition
+## Check Value of Toggle
 To make a power only work when the Toggle is `true` (or active), use the [Power Active Condition](https://origins.readthedocs.io/en/latest/types/entity_condition_types/power_active/).
 ```json
 {
@@ -45,7 +45,7 @@ To make a power only work when the Toggle is `true` (or active), use the [Power 
 ```
 With `"power_id"` being the identifier of the toggle power.
 
-## Action
+## Actions when Toggling
 
 To make a toggle execute an action when toggled on or off, use the [Action Over Time Power Type](https://origins.readthedocs.io/en/latest/types/power_types/action_over_time/)
 ```json
@@ -110,7 +110,7 @@ Use the `"operation"` field to change between changing and setting the resource:
 ```
 With `"power_id"` being the id of the Resource power.
 
-## Condition
+## Checking Value
 
 To read the value of a Resource, use the [Resource Entity Condition](https://origins.readthedocs.io/en/latest/types/entity_condition_types/resource/).
 
@@ -153,7 +153,7 @@ To start the cooldown, use the [Trigger Cooldown Entity Action](https://origins.
 }
 ```
 
-## Check Value of Cooldown
+## Check Remaining Time
 
 To check the value of a cooldown, use the [Resource Entity Condition](https://origins.readthedocs.io/en/latest/types/entity_condition_types/resource/).
 It uses its remaining ticks as the value.

@@ -20,7 +20,8 @@ Example:
         "duration": 5
     },
     "chance": 0.4
-}```
+}
+```
 There is a 40% or 4/10 chance of this action setting the target on fire.
 
 I do not recommend to use Chance if you have more than two actions to choose from, instead use:

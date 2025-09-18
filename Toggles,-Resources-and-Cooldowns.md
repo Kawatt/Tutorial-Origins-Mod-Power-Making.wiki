@@ -307,6 +307,32 @@ Example using a Creative Flight power:
 If a power doesn't have a cooldown, you can add one using the [Cooldown Power Type](https://origins.readthedocs.io/en/latest/types/power_types/cooldown/).
 
 ## Basic Example
+(TODO: add description)
+{
+    "type": "origins:multiple",
+    "prevent": {
+        "type": "origins:prevent_death",
+        "entity_action": {
+            "type": "origins:trigger_cooldown",
+            "power": "*:*_cooldown"
+        },
+        "condition": {
+            "type": "origins:resource",
+            "resource": "*:*_cooldown",
+            "comparison": "!=",
+            "compare_to": 0
+        }
+    },
+    "cooldown": {
+        "type": "origins:cooldown",
+        "cooldown": 200,
+        "hud_render": {
+            "should_render": true
+        }
+    }
+}
+
+## Simple Timer
 
 This is a power that activates Creative Flight for a limited time:
 ```json

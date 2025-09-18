@@ -308,6 +308,7 @@ If a power doesn't have a cooldown, you can add one using the [Cooldown Power Ty
 
 ## Basic Example
 (TODO: add description)
+```json
 {
     "type": "origins:multiple",
     "prevent": {
@@ -331,6 +332,7 @@ If a power doesn't have a cooldown, you can add one using the [Cooldown Power Ty
         }
     }
 }
+```
 
 ## Simple Timer
 

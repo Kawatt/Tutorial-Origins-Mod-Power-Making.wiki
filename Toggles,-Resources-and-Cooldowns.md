@@ -270,8 +270,8 @@ The main benefit of using this instead of [Toggle](https://origins.readthedocs.i
         "key": "key.origins.secondary_active"
     },
     "night": {
-    "type": "apoli:night_vision",
-	"condition": {
+        "type": "apoli:night_vision",
+        "condition": {
             "type": "apoli:resource",
             "resource": "*:*_res",
             "comparison": "==",

@@ -239,29 +239,29 @@ The main benefit of using this instead of [Toggle](https://origins.readthedocs.i
 {
     "type": "origins:multiple",
     "res": {
-        "type": "apoli:resource",
+        "type": "origins:resource",
         "min": 0,
         "max": 1
     },
     "active": {
-        "type": "apoli:active_self",
+        "type": "origins:active_self",
         "cooldown": 20,
         "entity_action": {
-            "type": "apoli:if_else",
+            "type": "origins:if_else",
             "condition": {
-                "type": "apoli:resource",
+                "type": "origins:resource",
                 "resource": "*:*_res",
                 "comparison": "==",
                 "compare_to": 0
             },
             "if_action": {
-                "type": "apoli:change_resource",
+                "type": "origins:change_resource",
                 "resource": "*:*_res",
                 "operation": "set",
                 "change": 1
             },
             "else_action": {
-                "type": "apoli:change_resource",
+                "type": "origins:change_resource",
                 "resource": "*:*_res",
                 "operation": "set",
                 "change": 0
@@ -270,9 +270,9 @@ The main benefit of using this instead of [Toggle](https://origins.readthedocs.i
         "key": "key.origins.secondary_active"
     },
     "night": {
-        "type": "apoli:night_vision",
+        "type": "origins:night_vision",
         "condition": {
-            "type": "apoli:resource",
+            "type": "origins:resource",
             "resource": "*:*_res",
             "comparison": "==",
             "compare_to": 1

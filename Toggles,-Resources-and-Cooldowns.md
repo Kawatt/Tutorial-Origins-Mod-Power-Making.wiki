@@ -267,7 +267,7 @@ The main benefit of using this instead of [Toggle](https://origins.readthedocs.i
                 "change": 0
             }
         },
-        "key": "key.origins.secondary_active"
+        "key": "key.origins.primary_active"
     },
     "night": {
         "type": "origins:night_vision",

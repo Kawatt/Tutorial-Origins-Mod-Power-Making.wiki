@@ -247,25 +247,25 @@ The main benefit of using this instead of [Toggle](https://origins.readthedocs.i
         "type": "apoli:active_self",
         "cooldown": 20,
         "entity_action": {
-	    "type": "apoli:if_else",
-	    "condition": {
+            "type": "apoli:if_else",
+            "condition": {
                 "type": "apoli:resource",
                 "resource": "*:*_res",
                 "comparison": "==",
                 "compare_to": 0
-	    },
-	    "if_action": {
+            },
+            "if_action": {
                 "type": "apoli:change_resource",
                 "resource": "*:*_res",
                 "operation": "set",
                 "change": 1
-	    },
-   	    "else_action": {
+            },
+            "else_action": {
                 "type": "apoli:change_resource",
                 "resource": "*:*_res",
                 "operation": "set",
                 "change": 0
-	    }
+            }
         },
         "key": "key.origins.secondary_active"
     },

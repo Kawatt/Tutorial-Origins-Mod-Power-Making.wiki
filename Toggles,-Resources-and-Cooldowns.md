@@ -232,6 +232,54 @@ A value of 0 means `false` and a value of 1 means `true`.
 
 Change its value with [Change Resource](https://origins.readthedocs.io/en/latest/types/entity_action_types/change_resource/) and check its value with [Resource](https://origins.readthedocs.io/en/latest/types/power_types/resource/), as seen [above](#Resource).
 
+Here's an example that toggles the value with a key (just like [Toggle](https://origins.readthedocs.io/en/latest/types/power_types/toggle/) does). The main benefit of using this instead of [Toggle](https://origins.readthedocs.io/en/latest/types/power_types/toggle/) is that you can add further conditions for the toggling of the resource.
+
+```json
+{
+    "type": "origins:multiple",
+    "res": {
+	"type": "apoli:resource",
+	"min": 0,
+	"max": 1
+    },
+    "active": {
+	"type": "apoli:active_self",
+	"cooldown": 20,
+	"entity_action": {
+	    "type": "apoli:if_else",
+	    "condition": {
+		"type": "apoli:resource",
+		"resource": "*:*_res",
+		"comparison": "==",
+		"compare_to": 0
+	    },
+	    "if_action": {
+	        "type": "apoli:change_resource",
+		"resource": "*:*_res",
+		"operation": "set",
+		"change": 1
+	    },
+   	    "else_action": {
+		"type": "apoli:change_resource",
+		"resource": "*:*_res",
+		"operation": "set",
+		"change": 0
+	    }
+        },
+	"key": "key.origins.secondary_active"
+    },
+    "night": {
+    "type": "apoli:night_vision",
+	"condition": {
+	    "type": "apoli:resource",
+	    "resource": "*:*_res",
+	    "comparison": "==",
+	    "compare_to": 1
+        }
+    }
+}
+```
+
 # Resource as Cooldown
 
 [Resources](https://origins.readthedocs.io/en/latest/types/power_types/resource/) can be used as a [Cooldown](https://origins.readthedocs.io/en/latest/types/power_types/cooldown/).

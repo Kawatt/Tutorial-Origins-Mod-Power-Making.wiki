@@ -232,7 +232,8 @@ A value of 0 means `false` and a value of 1 means `true`.
 
 Change its value with [Change Resource](https://origins.readthedocs.io/en/latest/types/entity_action_types/change_resource/) and check its value with [Resource](https://origins.readthedocs.io/en/latest/types/power_types/resource/), as seen [above](#Resource).
 
-Here's an example that toggles the value with a key (just like [Toggle](https://origins.readthedocs.io/en/latest/types/power_types/toggle/) does). The main benefit of using this instead of [Toggle](https://origins.readthedocs.io/en/latest/types/power_types/toggle/) is that you can add further conditions for the toggling of the resource.
+Here's an example that toggles the value with a key (just like [Toggle](https://origins.readthedocs.io/en/latest/types/power_types/toggle/) does).
+The main benefit of using this instead of [Toggle](https://origins.readthedocs.io/en/latest/types/power_types/toggle/) is that you can add further conditions and a cooldown for the toggling of the resource.
 
 ```json
 {

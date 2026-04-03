@@ -239,43 +239,43 @@ The main benefit of using this instead of [Toggle](https://origins.readthedocs.i
 {
     "type": "origins:multiple",
     "res": {
-	"type": "apoli:resource",
-	"min": 0,
-	"max": 1
+        "type": "apoli:resource",
+        "min": 0,
+        "max": 1
     },
     "active": {
-	"type": "apoli:active_self",
-	"cooldown": 20,
-	"entity_action": {
+        "type": "apoli:active_self",
+        "cooldown": 20,
+        "entity_action": {
 	    "type": "apoli:if_else",
 	    "condition": {
-		"type": "apoli:resource",
-		"resource": "*:*_res",
-		"comparison": "==",
-		"compare_to": 0
+                "type": "apoli:resource",
+                "resource": "*:*_res",
+                "comparison": "==",
+                "compare_to": 0
 	    },
 	    "if_action": {
-	        "type": "apoli:change_resource",
-		"resource": "*:*_res",
-		"operation": "set",
-		"change": 1
+                "type": "apoli:change_resource",
+                "resource": "*:*_res",
+                "operation": "set",
+                "change": 1
 	    },
    	    "else_action": {
-		"type": "apoli:change_resource",
-		"resource": "*:*_res",
-		"operation": "set",
-		"change": 0
+                "type": "apoli:change_resource",
+                "resource": "*:*_res",
+                "operation": "set",
+                "change": 0
 	    }
         },
-	"key": "key.origins.secondary_active"
+        "key": "key.origins.secondary_active"
     },
     "night": {
     "type": "apoli:night_vision",
 	"condition": {
-	    "type": "apoli:resource",
-	    "resource": "*:*_res",
-	    "comparison": "==",
-	    "compare_to": 1
+            "type": "apoli:resource",
+            "resource": "*:*_res",
+            "comparison": "==",
+            "compare_to": 1
         }
     }
 }

@@ -6,7 +6,7 @@ When a Toggle is `true`, it can also be said that it is On or Activated.
 When a Toggle is `false`, it can also be said that it is Off or Not Activated.  
 
 > [!IMPORTANT]
-> It is **not recommended** to use this power type to make a toggle that does _**not**_ use a **key press**. For how to do that continue reading.
+> It is **not recommended** to use this power type to make a toggle that does _**not**_ use a **key press**. For how to do that, go to [Resource as Toggle](https://github.com/Kawatt/Tutorial-Origins-Mod-Power-Making/wiki/Toggles,-Resources-and-Cooldowns#resource-as-toggle).
 
 ```json
 {
@@ -30,7 +30,7 @@ Aside from using the key, you can also toggle the power using the [Toggle Entity
     "power": "power_id"
 }
 ```
-With `"power_id"` being the identifier of the toggle power.
+With `"power_id"` being the [identifier](https://github.com/Kawatt/Tutorial-Origins-Mod-Power-Making/wiki/Identifiers) of the toggle power.
 
 ## Checking its Value
 To make a power only work when the Toggle is `true` (or active), use the [Power Active Condition](https://origins.readthedocs.io/en/latest/types/entity_condition_types/power_active/).
@@ -43,7 +43,7 @@ To make a power only work when the Toggle is `true` (or active), use the [Power 
     }
 }
 ```
-With `"power_id"` being the identifier of the toggle power.
+With `"power_id"` being the [identifier](https://github.com/Kawatt/Tutorial-Origins-Mod-Power-Making/wiki/Identifiers) of the toggle power.
 
 ## Actions when Toggling
 
@@ -51,6 +51,7 @@ To make a toggle execute an action when toggled on or off, use the [Action Over 
 ```json
 {
     "type": "origins:action_over_time",
+    "interval": 4,
     "rising_action": {
         "type": "origins:execute_command",
         "command": "say The Toggle has been turned on"
@@ -63,18 +64,17 @@ To make a toggle execute an action when toggled on or off, use the [Action Over 
         "type": "origins:execute_command",
         "command": "say The Toggle has been turned off"
     },
-    "interval": 4,
     "condition": {
         "type": "origins:power_active",
         "power": "power_id"
     }
 }
 ```
-With `"power_id"` being the identifier of the toggle power.
+With `"power_id"` being the [identifier](https://github.com/Kawatt/Tutorial-Origins-Mod-Power-Making/wiki/Identifiers) of the toggle power.
 
 # Resource
 
-A [Resource](https://origins.readthedocs.io/en/latest/types/power_types/resource/) is a Power Type that holds a number between a `"min"` and a `"max"`.
+A [Resource](https://origins.readthedocs.io/en/latest/types/power_types/resource/) is a Power Type that holds a number between a `"min"` and a `"max"` inclusive.
 
 ```json
 {
@@ -97,7 +97,7 @@ To change the value of a resource, use the [Change Resource Entity Action](https
     "change": 1
 }
 ```
-With `"power_id"` being the id of the Resource power.
+With `"power_id"` being the [identifier](https://github.com/Kawatt/Tutorial-Origins-Mod-Power-Making/wiki/Identifiers) of the [Resource](https://origins.readthedocs.io/en/latest/types/power_types/resource/) power.
 
 Use the `"operation"` field to change between changing and setting the resource:
 ```json
@@ -108,7 +108,7 @@ Use the `"operation"` field to change between changing and setting the resource:
     "change": 0
 }
 ```
-With `"power_id"` being the id of the Resource power.
+With `"power_id"` being the [identifier](https://github.com/Kawatt/Tutorial-Origins-Mod-Power-Making/wiki/Identifiers) of the [Resource](https://origins.readthedocs.io/en/latest/types/power_types/resource/) power.
 
 ## Checking its Value
 
@@ -122,7 +122,7 @@ To read the value of a Resource, use the [Resource Entity Condition](https://ori
     "compare_to": 0
 }
 ```
-With `"power_id"` being the id of the Resource power.
+With `"power_id"` being the [identifier](https://github.com/Kawatt/Tutorial-Origins-Mod-Power-Making/wiki/Identifiers) of the [Resource](https://origins.readthedocs.io/en/latest/types/power_types/resource/) power.
 
 # Cooldown
 
@@ -154,6 +154,7 @@ To start the cooldown, use the [Trigger Cooldown Entity Action](https://origins.
     "power": "power_id"
 }
 ```
+With `"power_id"` being the [identifier](https://github.com/Kawatt/Tutorial-Origins-Mod-Power-Making/wiki/Identifiers) of the power with a cooldown.
 
 ## Check Remaining Time
 
@@ -356,7 +357,9 @@ Example using a Creative Flight power:
 If a power doesn't have a cooldown, you can add one using the [Cooldown Power Type](https://origins.readthedocs.io/en/latest/types/power_types/cooldown/).
 
 ## Basic Example
-(TODO: add description)
+
+This power will prevent dying and trigger a 100 second cooldown. It wont activate again until the cooldown is over.
+
 ```json
 {
     "type": "origins:multiple",
@@ -375,7 +378,7 @@ If a power doesn't have a cooldown, you can add one using the [Cooldown Power Ty
     },
     "cooldown": {
         "type": "origins:cooldown",
-        "cooldown": 200,
+        "cooldown": 2000,
         "hud_render": {
             "should_render": true
         }
@@ -457,7 +460,7 @@ This is a simplified version that uses the cooldown inbuilt in the Active Self t
 
 ## With Extra Cooldown
 
-Since the cooldown of the Active Self is longer than the one of the Cooldown, it wont be possible to start the Creative Flight power as soon as it's activation time is over.
+Since the cooldown of the Active Self (400) is longer than the one of the Cooldown (200) used in the creative flight, it wont be possible to start the Creative Flight power as soon as it's activation time is over.
 
 The two cooldowns will be visible at the same time.
 ```json

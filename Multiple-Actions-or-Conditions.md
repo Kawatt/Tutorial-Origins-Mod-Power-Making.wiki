@@ -52,3 +52,5 @@ To detect for multiple conditions, use the [And Meta Condition Type](https://ori
     ]
 }
 ```
+> [!NOTE]
+> If a condition has already determined the output of the condition (a False in an 'and' or a True in an 'or'), no further conditions will be checked.

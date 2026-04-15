@@ -6,8 +6,8 @@ If a power is in the location `data/mypack/powers/mypower.json`, its identifier 
 - `mypower` is the name of the Json file
 
 It's also possible for the power file to be inside a **sub-folder**:  
-Location: `data/kwtorigins/powers/advantages/fly.json`  
-Identifier: `kwtorigins:advantages/fly`
+- Location: `data/kwtorigins/powers/advantages/fly.json`  
+- Identifier: `kwtorigins:advantages/fly`
 
 If the power is a sub-power in a [Multiple](https://origins.readthedocs.io/en/latest/types/power_types/multiple/) you write a `_` in-between the name of the file, and the name of the sub-power:  
 Location: `namespace:subfolder/mypower`
@@ -41,7 +41,7 @@ Multiple power that edits a resource sub-power inside of it:
 ```json
 {
     "type": "origins:multiple",
-    "res": {
+    "res": { //The resource subpower
         "type": "origins:resource",
         "min": 0,
         "max": 10
@@ -50,7 +50,7 @@ Multiple power that edits a resource sub-power inside of it:
         "type": "origins:action_over_time",
         "entity_action": {
             "type": "origins:change_resource",
-            "resource": "*:*_res",
+            "resource": "*:*_res", //Changing the resource subpower
             "change": 1
         },
         "interval": 20
@@ -68,7 +68,7 @@ Multiple power that edits a resource sub-power inside of it:
         }
         "condition": {
             "type": "origins:resource",
-            "resource": "*:*_res",
+            "resource": "*:*_res", //Checking the value of the resource subpower
             "comparison": "==",
             "compare_to": 10
         }
@@ -89,3 +89,4 @@ Resource power that changes itself:
     }
 }
 ```
+This resource will set itself to 100 when reaching its minimum value
